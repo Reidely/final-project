@@ -1,0 +1,19 @@
+# Python bytecode (compiled files)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+env/
+bin/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Optional: If you want to keep your 'sample/' or 'Resume/' folders private, 
+# you can uncomment the lines below:
+# sample/
+# Resume/
