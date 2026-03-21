@@ -25,24 +25,19 @@ def test_parse_profile_name(sample_data):
     result = parse_profile(sample_data)
     assert result["name"] == "David Cheishvili"
 
-
 def test_parse_profile_headline(sample_data):
     result = parse_profile(sample_data)
     assert result["headline"] == "Software Engineer @ Theneo"
-
 
 def test_parse_profile_location(sample_data):
     result = parse_profile(sample_data)
     assert result["location"] == "Kutaisi, Georgia"
 
-
 def test_extract_email_present(sample_data):
     assert extract_email(sample_data) == "david@example.com"
 
-
 def test_extract_email_missing():
     assert extract_email({}) == ""
-
 
 def test_parse_websites():
     raw = "[OTHER:https://github.com/daatoo,OTHER:https://gitlab.com/davit.cheishvili01]"
@@ -50,10 +45,8 @@ def test_parse_websites():
     assert "https://github.com/daatoo" in result
     assert "https://gitlab.com/davit.cheishvili01" in result
 
-
 def test_parse_websites_empty():
     assert parse_websites("") == []
-
 
 def test_load_profile(tmp_path):
     f = tmp_path / "test.csv"
@@ -62,9 +55,12 @@ def test_load_profile(tmp_path):
     assert data["First Name"] == "David"
     assert data["Last Name"] == "Cheishvili"
 
-
 def test_parse_profile_missing_fields():
     result = parse_profile({})
     assert result["name"] == ""
     assert result["skills"] == []
     assert result["websites"] == []
+
+def test_ai_skipped_keeps_headline(sample_data):
+    result = parse_profile(sample_data)
+    assert result["headline"] == "Software Engineer @ Theneo"
