@@ -103,7 +103,9 @@ def parse_websites(raw):
     urls = []
     for part in raw.strip("[]").split(","):
         part = part.strip()
-        if ":" in part:
+        if part.startswith(("http://", "https://")):
+            urls.append(part)
+        elif ":" in part:
             url = part.split(":", 1)[1].strip()
             urls.append(url)
     return urls
